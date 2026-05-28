@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Learn Circle — Where Builders Ship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ──────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:#FFFFFF;
+  color:#080808;
+  font-family:'Open Sans',sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ─── CSS VARS ──────────────────────────────────────── */
+:root{
+  --ink:#080808;
+  --paper:#FFFFFF;
+  --ink-muted:#555555;
+  --ink-faint:#aaaaaa;
+  --border:#080808;
+  --margin:clamp(32px,6vw,96px);
+  --max-w:1200px;
+}
+
+/* ─── TYPOGRAPHY ────────────────────────────────────── */
+.display{font-family:'Newsreader',serif;font-weight:400;line-height:1.1;letter-spacing:-0.02em}
+.display-xl{font-size:clamp(48px,7vw,88px)}
+.display-lg{font-size:clamp(36px,5vw,64px)}
+.display-md{font-size:clamp(26px,3.5vw,44px)}
+.display-sm{font-size:clamp(20px,2.5vw,30px)}
+.body-lg{font-size:clamp(16px,1.5vw,20px);line-height:1.7}
+.body-sm{font-size:14px;line-height:1.6}
+.label{font-family:'Open Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-muted)}
+
+/* ─── LAYOUT ────────────────────────────────────────── */
+.container{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:0 var(--margin);
+}
+section{position:relative}
+
+/* ─── VERTICAL NAV ──────────────────────────────────── */
+#vnav{
+  position:fixed;
+  right:clamp(12px,3vw,40px);
+  top:50%;
+  transform:translateY(-50%);
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+#vnav .vnav-logo{
+  font-family:'Newsreader',serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  color:var(--ink);
+  margin-bottom:16px;
+  opacity:0;
+  transition:opacity 0.4s;
+}
+#vnav.visible .vnav-logo{opacity:1}
+#vnav .vnav-line{
+  width:1px;
+  height:40px;
+  background:var(--ink);
+  opacity:0.2;
+}
+#vnav .vnav-dots{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+#vnav .dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  border:1px solid var(--ink);
+  background:transparent;
+  cursor:pointer;
+  transition:background 0.25s;
+  position:relative;
+}
+#vnav .dot.active{background:var(--ink)}
+#vnav .dot:hover::after{
+  content:attr(data-label);
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:'Open Sans',sans-serif;
+  font-size:11px;
+  white-space:nowrap;
+  background:var(--ink);
+  color:var(--paper);
+  padding:3px 8px;
+  border-radius:3px;
+}
+
+/* ─── HERO ──────────────────────────────────────────── */
+#hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:120px var(--margin) 80px;
+  text-align:center;
+}
+.hero-inner{max-width:860px}
+.hero-kicker{
+  display:inline-block;
+  border:1px solid var(--ink);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  padding:6px 16px;
+  margin-bottom:40px;
+}
+.hero-h{font-family:'Newsreader',serif;font-size:clamp(52px,8vw,96px);font-weight:300;line-height:1.05;letter-spacing:-0.03em;margin-bottom:28px}
+.hero-h em{font-style:italic}
+.hero-sub{
+  font-family:'Open Sans',sans-serif;
+  font-size:clamp(16px,1.6vw,20px);
+  color:var(--ink-muted);
+  line-height:1.7;
+  max-width:580px;
+  margin:0 auto 48px;
+  font-weight:300;
+}
+.hero-cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  display:inline-block;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Open Sans',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:14px 32px;
+  text-decoration:none;
+  transition:opacity 0.2s;
+}
+.btn-primary:hover{opacity:0.75}
+.btn-ghost{
+  display:inline-block;
+  background:transparent;
+  color:var(--ink);
+  border:1px solid var(--ink);
+  font-family:'Open Sans',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:14px 32px;
+  text-decoration:none;
+  transition:background 0.2s,color 0.2s;
+}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* ─── DIVIDER ───────────────────────────────────────── */
+.divider{height:1px;background:var(--ink);opacity:0.12;margin:0 var(--margin)}
+
+/* ─── SEMICIRCLE / SCROLL GALLERY ──────────────────── */
+#gallery{
+  padding:80px 0 0;
+  overflow:hidden;
+}
+.gallery-label{
+  text-align:center;
+  margin-bottom:60px;
+  padding:0 var(--margin);
+}
+
+/* SEMICIRCLE STAGE */
+.semi-stage{
+  position:relative;
+  height:480px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  perspective:900px;
+  margin-bottom:0;
+}
+.semi-wrap{
+  position:relative;
+  width:min(900px,90vw);
+  height:460px;
+}
+.semi-photo{
+  position:absolute;
+  bottom:0;
+  width:clamp(110px,14vw,180px);
+  height:clamp(140px,18vw,230px);
+  border:1px solid var(--ink);
+  overflow:hidden;
+  transition:transform 0.6s cubic-bezier(.25,.46,.45,.94),opacity 0.6s;
+}
+.semi-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}
+/* Position 8 items in a semicircle */
+.semi-photo:nth-child(1){left:0%;transform-origin:bottom center;transform:rotate(-70deg) translateY(-10px)}
+.semi-photo:nth-child(2){left:10%;transform-origin:bottom center;transform:rotate(-50deg) translateY(-20px)}
+.semi-photo:nth-child(3){left:22%;transform-origin:bottom center;transform:rotate(-28deg) translateY(-10px)}
+.semi-photo:nth-child(4){left:35%;transform-origin:bottom center;transform:rotate(-10deg) translateY(-5px)}
+.semi-photo:nth-child(5){right:35%;transform-origin:bottom center;transform:rotate(10deg) translateY(-5px)}
+.semi-photo:nth-child(6){right:22%;transform-origin:bottom center;transform:rotate(28deg) translateY(-10px)}
+.semi-photo:nth-child(7){right:10%;transform-origin:bottom center;transform:rotate(50deg) translateY(-20px)}
+.semi-photo:nth-child(8){right:0%;transform-origin:bottom center;transform:rotate(70deg) translateY(-10px)}
+
+/* HORIZONTAL ROWS — hidden initially, shown after scroll trigger */
+.horiz-gallery{
+  padding:0 var(--margin) 80px;
+  overflow:hidden;
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 0.7s,transform 0.7s;
+}
+.horiz-gallery.visible{opacity:1;transform:translateY(0)}
+.photo-row{
+  display:flex;
+  gap:12px;
+  margin-bottom:12px;
+}
+.photo-row img{
+  width:calc(25% - 9px);
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border:1px solid rgba(8,8,8,0.12);
+  filter:grayscale(100%);
+  flex-shrink:0;
+}
+.row-right{animation:slideRight 18s linear infinite}
+.row-left{animation:slideLeft 18s linear infinite}
+@keyframes slideRight{0%{transform:translateX(-10%)}100%{transform:translateX(0%)}}
+@keyframes slideLeft{0%{transform:translateX(0%)}100%{transform:translateX(-10%)}}
+
+/* ─── WHAT WE DO (Buildathon / Workshops / Shipyard) ─ */
+#what-we-do{
+  padding:120px 0;
+}
+.wwd-inner{
+  display:grid;
+  grid-template-columns:240px 1fr;
+  gap:0;
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:0 var(--margin);
+}
+.wwd-menu{
+  border-right:1px solid rgba(8,8,8,0.15);
+  padding-right:48px;
+  position:sticky;
+  top:50%;
+  align-self:start;
+  transform:translateY(-50%);
+}
+.wwd-menu-item{
+  font-family:'Newsreader',serif;
+  font-size:clamp(20px,2.5vw,30px);
+  font-weight:300;
+  color:var(--ink-faint);
+  cursor:pointer;
+  padding:10px 0;
+  border-bottom:1px solid transparent;
+  transition:color 0.3s, border-color 0.3s;
+  line-height:1.2;
+}
+.wwd-menu-item.active{
+  color:var(--ink);
+  border-bottom-color:var(--ink);
+}
+.wwd-content{
+  padding-left:64px;
+}
+.wwd-panel{
+  display:none;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 0.4s,transform 0.4s;
+}
+.wwd-panel.active{
+  display:block;
+  opacity:1;
+  transform:translateY(0);
+}
+.wwd-panel-heading{
+  font-family:'Newsreader',serif;
+  font-size:clamp(36px,5vw,60px);
+  font-weight:300;
+  letter-spacing:-0.02em;
+  margin-bottom:16px;
+  line-height:1.1;
+}
+.wwd-panel-sub{
+  font-size:16px;
+  color:var(--ink-muted);
+  max-width:480px;
+  margin-bottom:40px;
+  font-weight:300;
+  line-height:1.7;
+}
+.wwd-photos{
+  display:flex;
+  gap:12px;
+}
+.wwd-photos .ph{
+  width:calc(33.33% - 8px);
+  aspect-ratio:4/3;
+  background:#f0f0f0;
+  border:1px solid rgba(8,8,8,0.1);
+  overflow:hidden;
+  position:relative;
+}
+.wwd-photos .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}
+.wwd-photos .ph-placeholder{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+
+/* ─── SUPPORTED BY ──────────────────────────────────── */
+#supported-by{
+  padding:100px 0;
+  border-top:1px solid rgba(8,8,8,0.12);
+}
+.sup-inner{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:0 var(--margin);
+}
+.sup-heading{
+  text-align:center;
+  margin-bottom:60px;
+}
+.logo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  border:1px solid rgba(8,8,8,0.12);
+  margin-bottom:1px;
+}
+.logo-cell{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 32px;
+  border:1px solid rgba(8,8,8,0.08);
+  min-height:120px;
+  position:relative;
+  overflow:hidden;
+}
+.logo-cell:hover{background:#f8f8f8}
+.logo-text{
+  font-family:'Newsreader',serif;
+  font-size:18px;
+  font-weight:400;
+  color:var(--ink-muted);
+  letter-spacing:0.05em;
+}
+.sup-more-row{
+  text-align:center;
+  margin-top:40px;
+}
+
+/* ─── WALL OF LOVE ──────────────────────────────────── */
+#wall-of-love{
+  padding:100px 0;
+  border-top:1px solid rgba(8,8,8,0.12);
+}
+.wol-inner{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:0 var(--margin);
+}
+.wol-heading{
+  text-align:center;
+  margin-bottom:16px;
+}
+.wol-sub{
+  text-align:center;
+  color:var(--ink-muted);
+  font-size:16px;
+  font-weight:300;
+  margin-bottom:64px;
+}
+
+/* LinkedIn embed masonry grid */
+.linkedin-grid{
+  columns:4;
+  column-gap:16px;
+}
+@media(max-width:1100px){.linkedin-grid{columns:3}}
+@media(max-width:800px){.linkedin-grid{columns:2}}
+@media(max-width:500px){.linkedin-grid{columns:1}}
+.li-card{
+  break-inside:avoid;
+  margin-bottom:16px;
+  border:1px solid rgba(8,8,8,0.1);
+  background:#fff;
+}
+/* Placeholder card for demo (replace with actual embeds) */
+.li-card-placeholder{
+  padding:24px;
+  border:1px solid rgba(8,8,8,0.1);
+  margin-bottom:16px;
+  break-inside:avoid;
+  background:#fafafa;
+}
+.li-card-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+.li-avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#080808;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+  flex-shrink:0;
+}
+.li-name{font-size:13px;font-weight:600;color:var(--ink)}
+.li-role{font-size:11px;color:var(--ink-muted);margin-top:2px}
+.li-body{font-size:13px;line-height:1.65;color:var(--ink-muted)}
+.li-logo{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:14px;
+  font-size:11px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+.li-logo svg{width:14px;height:14px;fill:var(--ink-faint)}
+.wol-load-more{
+  text-align:center;
+  margin-top:48px;
+}
+
+/* ─── COMMUNITY SPEECHES ────────────────────────────── */
+#speeches{
+  padding:100px 0;
+  border-top:1px solid rgba(8,8,8,0.12);
+}
+.sp-inner{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:0 var(--margin);
+}
+.sp-heading{text-align:center;margin-bottom:12px}
+.sp-sub{text-align:center;color:var(--ink-muted);font-size:16px;font-weight:300;margin-bottom:64px}
+.sp-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  border:1px solid rgba(8,8,8,0.1);
+}
+@media(max-width:800px){.sp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.sp-grid{grid-template-columns:1fr}}
+.sp-card{
+  padding:32px 28px;
+  border:1px solid rgba(8,8,8,0.08);
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  background:#fff;
+  transition:background 0.2s;
+}
+.sp-card:hover{background:#f8f8f8}
+.sp-card-img{
+  width:100%;
+  aspect-ratio:4/3;
+  background:#eeeeee;
+  margin-bottom:20px;
+  overflow:hidden;
+}
+.sp-card-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}
+.sp-card-placeholder{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  color:var(--ink-faint);
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+.sp-card-name{font-family:'Newsreader',serif;font-size:18px;font-weight:400;margin-bottom:4px}
+.sp-card-role{font-size:12px;color:var(--ink-muted)}
+.sp-card-topic{font-size:13px;color:var(--ink-muted);margin-top:10px;line-height:1.55}
+.sp-load-more{text-align:center;margin-top:48px}
+
+/* ─── CITY TICKER ───────────────────────────────────── */
+#cities{
+  padding:60px 0;
+  border-top:1px solid rgba(8,8,8,0.12);
+  overflow:hidden;
+}
+.ticker-wrap{
+  display:flex;
+  align-items:center;
+  gap:0;
+  overflow:hidden;
+}
+.ticker-track{
+  display:flex;
+  gap:64px;
+  align-items:center;
+  animation:ticker 20s linear infinite;
+  white-space:nowrap;
+}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{
+  font-family:'Newsreader',serif;
+  font-size:clamp(18px,2.5vw,28px);
+  font-weight:300;
+  color:var(--ink);
+  letter-spacing:0.05em;
+  padding:0 16px;
+  border-left:1px solid rgba(8,8,8,0.2);
+  flex-shrink:0;
+}
+.ticker-item:first-child{border-left:none}
+.ticker-item.highlight{
+  font-weight:500;
+  border:1px solid var(--ink);
+  padding:6px 20px;
+}
+
+/* ─── SOCIAL JOIN ───────────────────────────────────── */
+#social-join{
+  padding:100px var(--margin);
+  border-top:1px solid rgba(8,8,8,0.12);
+  text-align:center;
+  background:#f9f9f9;
+}
+.sj-heading{
+  font-family:'Newsreader',serif;
+  font-size:clamp(36px,5vw,64px);
+  font-weight:300;
+  letter-spacing:-0.02em;
+  margin-bottom:16px;
+  line-height:1.1;
+}
+.sj-sub{
+  font-size:16px;
+  color:var(--ink-muted);
+  margin-bottom:48px;
+  font-weight:300;
+}
+.sj-buttons{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.sj-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 28px;
+  font-family:'Open Sans',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  text-decoration:none;
+  border:1px solid var(--ink);
+  color:var(--ink);
+  background:#fff;
+  transition:background 0.2s,color 0.2s;
+}
+.sj-btn:hover{background:var(--ink);color:var(--paper)}
+.sj-btn svg{width:18px;height:18px;fill:currentColor}
+
+/* ─── FOOTER ────────────────────────────────────────── */
+footer{
+  border-top:1px solid rgba(8,8,8,0.12);
+  padding:64px var(--margin) 40px;
+}
+.footer-inner{
+  max-width:var(--max-w);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:48px;
+}
+@media(max-width:768px){.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.footer-inner{grid-template-columns:1fr}}
+.footer-brand .brand-name{
+  font-family:'Newsreader',serif;
+  font-size:22px;
+  font-weight:400;
+  letter-spacing:-0.01em;
+  margin-bottom:12px;
+}
+.footer-brand p{
+  font-size:13px;
+  color:var(--ink-muted);
+  line-height:1.6;
+  max-width:240px;
+  font-weight:300;
+}
+.footer-col h4{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--ink-muted);
+  margin-bottom:16px;
+}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{
+  font-size:14px;
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:300;
+  transition:opacity 0.2s;
+}
+.footer-col ul li a:hover{opacity:0.5}
+.footer-bottom{
+  max-width:var(--max-w);
+  margin:48px auto 0;
+  padding-top:24px;
+  border-top:1px solid rgba(8,8,8,0.08);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.footer-bottom p{font-size:12px;color:var(--ink-faint);font-weight:300}
+.footer-socials{display:flex;gap:20px}
+.footer-socials a{
+  font-size:12px;
+  color:var(--ink-muted);
+  text-decoration:none;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+.footer-socials a:hover{color:var(--ink)}
+
+/* ─── SCROLL ANIMATIONS ─────────────────────────────── */
+.fade-up{
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+.fade-up.in-view{opacity:1;transform:translateY(0)}
+.fade-up:nth-child(2){transition-delay:0.1s}
+.fade-up:nth-child(3){transition-delay:0.2s}
+.fade-up:nth-child(4){transition-delay:0.3s}
+
+/* ─── RESPONSIVE ────────────────────────────────────── */
+@media(max-width:900px){
+  #vnav{display:none}
+  .wwd-inner{grid-template-columns:1fr}
+  .wwd-menu{
+    position:static;
+    transform:none;
+    border-right:none;
+    border-bottom:1px solid rgba(8,8,8,0.15);
+    padding-right:0;
+    padding-bottom:32px;
+    margin-bottom:48px;
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .wwd-content{padding-left:0}
+  .logo-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ─── SEMI → HORIZ TRANSITION ───────────────────────── */
+.semi-stage{transition:opacity 0.6s,transform 0.6s}
+.semi-stage.exit{opacity:0;transform:scale(0.95);pointer-events:none}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     VERTICAL STICKY NAV
+═══════════════════════════════════════════════════ -->
+<nav id="vnav" aria-label="Page navigation">
+  <span class="vnav-logo">AI Learn Circle</span>
+  <div class="vnav-line"></div>
+  <div class="vnav-dots">
+    <div class="dot active" data-label="Home" data-target="hero"></div>
+    <div class="dot" data-label="Events" data-target="gallery"></div>
+    <div class="dot" data-label="Programs" data-target="what-we-do"></div>
+    <div class="dot" data-label="Supported By" data-target="supported-by"></div>
+    <div class="dot" data-label="Wall of Love" data-target="wall-of-love"></div>
+    <div class="dot" data-label="Speeches" data-target="speeches"></div>
+    <div class="dot" data-label="Community" data-target="social-join"></div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">AI Learn Circle</div>
+    <h1 class="hero-h display">
+      Where Builders<br>
+      <em>Actually Ship.</em>
+    </h1>
+    <p class="hero-sub">
+      Not a networking event. Not a course.<br>
+      A co-build arena for indie hackers &amp; AI founders.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#" class="btn-primary">Apply to Join →</a>
+      <a href="#what-we-do" class="btn-ghost">What We Do</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     EVENT PHOTO GALLERY (Semi-circle → Horizontal)
+═══════════════════════════════════════════════════ -->
+<section id="gallery">
+  <div class="gallery-label">
+    <span class="label">From Our Events</span>
+  </div>
+
+  <!-- SEMI-CIRCLE STAGE -->
+  <div class="semi-stage" id="semiStage">
+    <div class="semi-wrap">
+      <div class="semi-photo"><div style="width:100%;height:100%;background:#e0e0e0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.1em">Event 1</div></div>
+      <div class="semi-photo"><div style="width:100%;height:100%;background:#d8d8d8;display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.1em">Event 2</div></div>
+      <div class="semi-photo"><div style="width:100%;height:100%;background:#e5e5e5;display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.1em">Event 3</div></div>
+      <div class="semi-photo"><div style="width:100%;height:100%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.1em">Event 4</div></div>
+      <div class="semi-photo"><div style="width:100%;height:100%;background:#e8e8e8;display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.1em">Event 5</div></div>
+      <div class="semi-photo"><div style="width:100%;height:100%;background:#d5d5d5;display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.1em">Event 6</div></div>
+      <div class="semi-photo"><div style="width:100%;height:100%;background:#e2e2e2;display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.1em">Event 7</div></div>
+      <div class="semi-photo"><div style="width:100%;height:100%;background:#dde0dd;display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.1em">Event 8</div></div>
+    </div>
+  </div>
+
+  <!-- HORIZONTAL ROWS (revealed on scroll) -->
+  <div class="horiz-gallery" id="horizGallery">
+    <div class="photo-row row-right">
+      <div style="width:calc(25% - 9px);aspect-ratio:4/3;background:#e5e5e5;border:1px solid rgba(8,8,8,0.1);display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0">Event 1</div>
+      <div style="width:calc(25% - 9px);aspect-ratio:4/3;background:#ddd;border:1px solid rgba(8,8,8,0.1);display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0">Event 2</div>
+      <div style="width:calc(25% - 9px);aspect-ratio:4/3;background:#e8e8e8;border:1px solid rgba(8,8,8,0.1);display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0">Event 3</div>
+      <div style="width:calc(25% - 9px);aspect-ratio:4/3;background:#d8d8d8;border:1px solid rgba(8,8,8,0.1);display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0">Event 4</div>
+    </div>
+    <div class="photo-row row-left">
+      <div style="width:calc(25% - 9px);aspect-ratio:4/3;background:#dfdfdf;border:1px solid rgba(8,8,8,0.1);display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0">Event 5</div>
+      <div style="width:calc(25% - 9px);aspect-ratio:4/3;background:#e3e3e3;border:1px solid rgba(8,8,8,0.1);display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0">Event 6</div>
+      <div style="width:calc(25% - 9px);aspect-ratio:4/3;background:#d5d5d5;border:1px solid rgba(8,8,8,0.1);display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0">Event 7</div>
+      <div style="width:calc(25% - 9px);aspect-ratio:4/3;background:#e0e0e0;border:1px solid rgba(8,8,8,0.1);display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0">Event 8</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     WHAT WE DO — Buildathon / Workshops / Shipyard
+═══════════════════════════════════════════════════ -->
+<section id="what-we-do">
+  <div class="wwd-inner">
+    <!-- Left sticky menu -->
+    <div class="wwd-menu">
+      <div class="wwd-menu-item active" data-panel="buildathon">Buildathon</div>
+      <div class="wwd-menu-item" data-panel="workshops">Workshops</div>
+      <div class="wwd-menu-item" data-panel="shipyard">Shipyard</div>
+    </div>
+
+    <!-- Right content panels -->
+    <div class="wwd-content">
+
+      <div class="wwd-panel active" id="panel-buildathon">
+        <span class="label" style="display:block;margin-bottom:20px">What we do — 01</span>
+        <h2 class="wwd-panel-heading display">Buildathon</h2>
+        <p class="wwd-panel-sub">Intensive co-build sessions where you arrive with an idea and leave with something real. Problem-first, ship-last. No decks, no pitching — just building.</p>
+        <div class="wwd-photos">
+          <div class="ph"><div class="ph-placeholder">Photo 1</div></div>
+          <div class="ph"><div class="ph-placeholder">Photo 2</div></div>
+          <div class="ph"><div class="ph-placeholder">Photo 3</div></div>
+        </div>
+      </div>
+
+      <div class="wwd-panel" id="panel-workshops">
+        <span class="label" style="display:block;margin-bottom:20px">What we do — 02</span>
+        <h2 class="wwd-panel-heading display">Workshops</h2>
+        <p class="wwd-panel-sub">Hands-on sessions led by people who've actually shipped. Not theoretical. Not slide-heavy. You walk out with a working piece of your product.</p>
+        <div class="wwd-photos">
+          <div class="ph"><div class="ph-placeholder">Photo 1</div></div>
+          <div class="ph"><div class="ph-placeholder">Photo 2</div></div>
+          <div class="ph"><div class="ph-placeholder">Photo 3</div></div>
+        </div>
+      </div>
+
+      <div class="wwd-panel" id="panel-shipyard">
+        <span class="label" style="display:block;margin-bottom:20px">What we do — 03</span>
+        <h2 class="wwd-panel-heading display">Shipyard</h2>
+        <p class="wwd-panel-sub">A 3-Sunday sprint program. A small group. One rule: ship something live by the end. Go from $0 to your first user. Community-led, weekend-paced, free to join.</p>
+        <div class="wwd-photos">
+          <div class="ph"><div class="ph-placeholder">Photo 1</div></div>
+          <div class="ph"><div class="ph-placeholder">Photo 2</div></div>
+          <div class="ph"><div class="ph-placeholder">Photo 3</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     SUPPORTED BY
+═══════════════════════════════════════════════════ -->
+<section id="supported-by">
+  <div class="sup-inner">
+    <div class="sup-heading fade-up">
+      <span class="label">Our Partners</span>
+      <h2 class="display display-md" style="margin-top:12px">Supported by</h2>
+    </div>
+
+    <div class="logo-grid" id="logoGrid">
+      <div class="logo-cell fade-up"><span class="logo-text">Antler</span></div>
+      <div class="logo-cell fade-up"><span class="logo-text">BHIVE Workspace</span></div>
+      <div class="logo-cell fade-up"><span class="logo-text">Paytm Loves AI</span></div>
+      <div class="logo-cell fade-up" id="logo4"><span class="logo-text">Partner 4</span></div>
+      <div class="logo-cell fade-up" id="logo5"><span class="logo-text">Partner 5</span></div>
+      <div class="logo-cell fade-up" id="logo6"><span class="logo-text">Partner 6</span></div>
+    </div>
+
+    <!-- Hidden logos -->
+    <div id="moreLogos" style="display:none">
+      <div class="logo-grid" style="margin-top:1px">
+        <div class="logo-cell"><span class="logo-text">Partner 7</span></div>
+        <div class="logo-cell"><span class="logo-text">Partner 8</span></div>
+        <div class="logo-cell"><span class="logo-text">Partner 9</span></div>
+      </div>
+    </div>
+
+    <div class="sup-more-row">
+      <button class="btn-ghost" id="loadMoreLogos" style="margin-top:32px;cursor:pointer;font-family:'Open Sans',sans-serif">Load More Partners</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     WALL OF LOVE
+═══════════════════════════════════════════════════ -->
+<section id="wall-of-love">
+  <div class="wol-inner">
+    <div class="wol-heading fade-up">
+      <span class="label">Social Proof</span>
+      <h2 class="display display-lg" style="margin-top:12px">Wall of Love</h2>
+    </div>
+    <p class="wol-sub fade-up">Real words from real builders. No PR polish.</p>
+
+    <div class="linkedin-grid" id="linkedinGrid">
+
+      <!-- Card 1 -->
+      <div class="li-card-placeholder fade-up">
+        <div class="li-card-header">
+          <div class="li-avatar">AK</div>
+          <div>
+            <div class="li-name">Arjun Kumar</div>
+            <div class="li-role">Founder @ BuildFast AI</div>
+          </div>
+        </div>
+        <p class="li-body">Shipped my first product at an ALC buildathon. 3 weeks later — 200 users and my first paying customer. This community is unlike anything in India.</p>
+        <div class="li-logo">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="li-card-placeholder fade-up">
+        <div class="li-card-header">
+          <div class="li-avatar" style="background:#333">NP</div>
+          <div>
+            <div class="li-name">Neha Patel</div>
+            <div class="li-role">PM → Solopreneur</div>
+          </div>
+        </div>
+        <p class="li-body">Left my PM job in April. Joined ALC Shipyard in May. Hit $500 MRR in June. The accountability + the people in that room made the difference. Cannot recommend enough.</p>
+        <div class="li-logo">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="li-card-placeholder fade-up">
+        <div class="li-card-header">
+          <div class="li-avatar" style="background:#222">RS</div>
+          <div>
+            <div class="li-name">Rohit Sharma</div>
+            <div class="li-role">Senior Engineer, Building on Weekends</div>
+          </div>
+        </div>
+        <p class="li-body">Best workshop I've attended in 2024. No fluff, no bro-networking, just real builders helping each other ship. Found two co-build partners here.</p>
+        <div class="li-logo">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </div>
+      </div>
+
+      <!-- Card 4 — taller card -->
+      <div class="li-card-placeholder fade-up">
+        <div class="li-card-header">
+          <div class="li-avatar" style="background:#111">SA</div>
+          <div>
+            <div class="li-name">Shreya Agarwal</div>
+            <div class="li-role">AI Founder, Bengaluru</div>
+          </div>
+        </div>
+        <p class="li-body">The Shipyard cohort changed how I think about building. Surrounded by people who are deep in the work, not the talk. Shipped my AI tool in 3 Sundays. Got featured on Product Hunt week 4. 🚀</p>
+        <div class="li-logo">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </div>
+      </div>
+
+      <!-- Cards 5–12 hidden initially -->
+      <div class="li-card-placeholder fade-up wol-extra" style="display:none">
+        <div class="li-card-header">
+          <div class="li-avatar" style="background:#1a1a1a">VK</div>
+          <div>
+            <div class="li-name">Vikram Kaul</div>
+            <div class="li-role">Indie Hacker, Delhi</div>
+          </div>
+        </div>
+        <p class="li-body">ALC events are signal-only. Left every session with something to ship, not something to think about.</p>
+        <div class="li-logo"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</div>
+      </div>
+
+      <div class="li-card-placeholder fade-up wol-extra" style="display:none">
+        <div class="li-card-header">
+          <div class="li-avatar" style="background:#0d0d0d">AM</div>
+          <div>
+            <div class="li-name">Ananya Mehta</div>
+            <div class="li-role">Growth Lead, Building Side Project</div>
+          </div>
+        </div>
+        <p class="li-body">Finally found builders who understand what it means to go from idea to live product over a weekend. ALC is it.</p>
+        <div class="li-logo"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</div>
+      </div>
+
+    </div>
+
+    <div class="wol-load-more">
+      <button class="btn-ghost" id="loadMoreWol" style="cursor:pointer;font-family:'Open Sans',sans-serif">Load More</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     COMMUNITY SPEECHES
+═══════════════════════════════════════════════════ -->
+<section id="speeches">
+  <div class="sp-inner">
+    <div class="sp-heading fade-up">
+      <span class="label">Voices from the community</span>
+      <h2 class="display display-lg" style="margin-top:12px">Our Community Speeches</h2>
+    </div>
+    <p class="sp-sub fade-up">Builders, makers, and founders who've stood in the room and shared their story.</p>
+
+    <div class="sp-grid">
+
+      <div class="sp-card fade-up">
+        <div class="sp-card-img"><div class="sp-card-placeholder">Speaker Photo</div></div>
+        <div class="sp-card-name">Harkirat Singh</div>
+        <div class="sp-card-role">Educator · Builder · Founder</div>
+        <div class="sp-card-topic">On shipping without waiting to be ready.</div>
+      </div>
+
+      <div class="sp-card fade-up">
+        <div class="sp-card-img"><div class="sp-card-placeholder">Speaker Photo</div></div>
+        <div class="sp-card-name">Anshul Tibrewala</div>
+        <div class="sp-card-role">Marketing Director, Antler</div>
+        <div class="sp-card-topic">How to find your first 100 users without a budget.</div>
+      </div>
+
+      <div class="sp-card fade-up">
+        <div class="sp-card-img"><div class="sp-card-placeholder">Speaker Photo</div></div>
+        <div class="sp-card-name">Ashutosh Singh</div>
+        <div class="sp-card-role">Co-Founder, RevRag.AI</div>
+        <div class="sp-card-topic">Building with AI in 2025 — what actually works.</div>
+      </div>
+
+      <div class="sp-card fade-up" id="sp4">
+        <div class="sp-card-img"><div class="sp-card-placeholder">Speaker Photo</div></div>
+        <div class="sp-card-name">Ayushi</div>
+        <div class="sp-card-role">Co-Founder, Magicroll.ai</div>
+        <div class="sp-card-topic">Going from zero to first paying customer in 3 weeks.</div>
+      </div>
+
+      <div class="sp-card fade-up" id="sp5">
+        <div class="sp-card-img"><div class="sp-card-placeholder">Speaker Photo</div></div>
+        <div class="sp-card-name">Narendran Sivakumar</div>
+        <div class="sp-card-role">Head of Marketing, Mela Ventures</div>
+        <div class="sp-card-topic">Distribution is the product. Marketing for builders.</div>
+      </div>
+
+      <!-- Hidden extra speakers -->
+      <div class="sp-card fade-up sp-extra" style="display:none">
+        <div class="sp-card-img"><div class="sp-card-placeholder">Speaker Photo</div></div>
+        <div class="sp-card-name">Community Builder</div>
+        <div class="sp-card-role">Founder · Maker</div>
+        <div class="sp-card-topic">Your talk topic here.</div>
+      </div>
+
+    </div>
+
+    <div class="sp-load-more">
+      <button class="btn-ghost" id="loadMoreSp" style="cursor:pointer;font-family:'Open Sans',sans-serif">Load More Speakers</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     CITY TICKER
+═══════════════════════════════════════════════════ -->
+<section id="cities">
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker">
+      <span class="ticker-item highlight">Bengaluru</span>
+      <span class="ticker-item">Delhi</span>
+      <span class="ticker-item highlight">Hyderabad</span>
+      <span class="ticker-item">Mumbai</span>
+      <span class="ticker-item highlight">Pune</span>
+      <span class="ticker-item">Chennai</span>
+      <span class="ticker-item highlight">Bengaluru</span>
+      <span class="ticker-item">Delhi</span>
+      <span class="ticker-item highlight">Hyderabad</span>
+      <span class="ticker-item">Mumbai</span>
+      <span class="ticker-item highlight">Pune</span>
+      <span class="ticker-item">Chennai</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-item highlight">Bengaluru</span>
+      <span class="ticker-item">Delhi</span>
+      <span class="ticker-item highlight">Hyderabad</span>
+      <span class="ticker-item">Mumbai</span>
+      <span class="ticker-item highlight">Pune</span>
+      <span class="ticker-item">Chennai</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     SOCIAL / JOIN
+═══════════════════════════════════════════════════ -->
+<section id="social-join">
+  <div class="sj-heading display">Join our Community</div>
+  <p class="sj-sub">Builders who ship, not builders who talk. Come find your people.</p>
+  <div class="sj-buttons">
+    <a href="https://www.linkedin.com/company/ai-learn-circle/" target="_blank" class="sj-btn">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      Follow on LinkedIn
+    </a>
+    <a href="https://chat.whatsapp.com/" target="_blank" class="sj-btn">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Join on WhatsApp
+    </a>
+    <a href="#" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px">Apply for Membership →</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-name">AI Learn Circle</div>
+      <p>A co-build community for indie hackers, AI founders, and solopreneurs going from idea to $1 to $1000 MRR.</p>
+      <div class="footer-socials" style="margin-top:20px">
+        <a href="https://www.linkedin.com/company/ai-learn-circle/" target="_blank">LinkedIn</a>
+        <a href="#" target="_blank">WhatsApp</a>
+        <a href="#" target="_blank">Instagram</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Community</h4>
+      <ul>
+        <li><a href="#">About ALC</a></li>
+        <li><a href="#what-we-do">Buildathons</a></li>
+        <li><a href="#what-we-do">Workshops</a></li>
+        <li><a href="#what-we-do">Shipyard</a></li>
+        <li><a href="#wall-of-love">Wall of Love</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="#">Apply to Join</a></li>
+        <li><a href="#">Become a Partner</a></li>
+        <li><a href="#">Speak at an Event</a></li>
+        <li><a href="#">Host a Session</a></li>
+        <li><a href="mailto:hello@ailearncircle.com">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 AI Learn Circle · Made with care in India</p>
+    <div style="display:flex;gap:20px">
+      <a href="#" style="font-size:12px;color:var(--ink-faint);text-decoration:none">Privacy</a>
+      <a href="#" style="font-size:12px;color:var(--ink-faint);text-decoration:none">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════ -->
+<script>
+/* ── Vertical Nav: show after hero scrolls away ── */
+const vnav = document.getElementById('vnav');
+const dots = document.querySelectorAll('.dot');
+const sections = ['hero','gallery','what-we-do','supported-by','wall-of-love','speeches','social-join'];
+
+function updateNav(){
+  const scrollY = window.scrollY;
+  if(scrollY > window.innerHeight * 0.6){
+    vnav.classList.add('visible');
+  } else {
+    vnav.classList.remove('visible');
+  }
+  // Highlight active dot
+  sections.forEach((id,i) => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const rect = el.getBoundingClientRect();
+    if(rect.top <= window.innerHeight/2 && rect.bottom > window.innerHeight/2){
+      dots.forEach(d => d.classList.remove('active'));
+      if(dots[i]) dots[i].classList.add('active');
+    }
+  });
+}
+
+dots.forEach((dot,i) => {
+  dot.addEventListener('click', () => {
+    const target = document.getElementById(sections[i]);
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+/* ── Semi-circle → Horizontal transition ── */
+const semiStage = document.getElementById('semiStage');
+const horizGallery = document.getElementById('horizGallery');
+let horizShown = false;
+
+function checkGallery(){
+  if(horizShown) return;
+  const rect = semiStage.getBoundingClientRect();
+  if(rect.top < window.innerHeight * 0.3){
+    horizShown = true;
+    semiStage.classList.add('exit');
+    setTimeout(() => {
+      semiStage.style.display = 'none';
+      horizGallery.classList.add('visible');
+    }, 600);
+  }
+}
+
+/* ── Fade-up on scroll ── */
+const fadeEls = document.querySelectorAll('.fade-up');
+function checkFades(){
+  fadeEls.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight * 0.88){
+      el.classList.add('in-view');
+    }
+  });
+}
+
+window.addEventListener('scroll', () => {
+  updateNav();
+  checkGallery();
+  checkFades();
+}, {passive:true});
+checkFades();
+
+/* ── What We Do tab switching ── */
+const menuItems = document.querySelectorAll('.wwd-menu-item');
+const panels = document.querySelectorAll('.wwd-panel');
+
+menuItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const panelId = item.dataset.panel;
+    menuItems.forEach(m => m.classList.remove('active'));
+    panels.forEach(p => {
+      p.classList.remove('active');
+      p.style.display = 'none';
+    });
+    item.classList.add('active');
+    const panel = document.getElementById('panel-'+panelId);
+    if(panel){
+      panel.style.display = 'block';
+      // Trigger reflow for animation
+      panel.offsetHeight;
+      panel.classList.add('active');
+    }
+  });
+});
+
+/* ── Load More — Logos ── */
+document.getElementById('loadMoreLogos').addEventListener('click', function(){
+  const more = document.getElementById('moreLogos');
+  more.style.display = 'block';
+  this.style.display = 'none';
+});
+
+/* ── Load More — Wall of Love ── */
+document.getElementById('loadMoreWol').addEventListener('click', function(){
+  document.querySelectorAll('.wol-extra').forEach(el => el.style.display = 'block');
+  this.style.display = 'none';
+});
+
+/* ── Load More — Speeches ── */
+document.getElementById('loadMoreSp').addEventListener('click', function(){
+  document.querySelectorAll('.sp-extra').forEach(el => el.style.display = 'block');
+  this.style.display = 'none';
+});
+
+/* ── Scroll-driven section activation for WWD menu ── */
+const wwdSection = document.getElementById('what-we-do');
+</script>
+
+</body>
+</html>
